@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora AI Kazakhstan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🌿 Flora AI Pro</div>
+        <button id="lang-btn" onclick="toggleLang()">TİL: KZ</button>
+    </header>
+
+    <main class="container">
+        <div class="search-section">
+            <div class="ai-search">
+                <input type="text" id="ai-input" placeholder="ИИ-ден сұраңыз...">
+                <button onclick="aiSearch()">🤖 AI</button>
+            </div>
+            <div class="local-search">
+                <input type="text" id="local-filter" placeholder="Өсімдік атын іздеу..." onkeyup="filterPlants()">
+            </div>
+        </div>
+        <div id="plant-grid" class="grid"></div>
+    </main>
+
+    <div id="grow-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="m-name"></h2>
+            <div class="status-badge" id="m-desc"></div>
+            <div class="plant-visual" id="m-emoji"></div>
+
+            <div class="growth-counter">
+                <span id="lbl-height">Биіктігі:</span> <b id="val-height">0.00</b> cm
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item"><span id="lbl-water">Су</span><br><b id="v-water">0</b>%</div>
+                <div class="stat-item"><span id="lbl-temp">Темп</span><br><b id="v-temp">0</b>°C</div>
+                <div class="stat-item"><span id="lbl-hp">HP</span><br><b id="v-hp">100</b>%</div>
+            </div>
+
+            <div class="game-actions">
+                <button class="btn-water" onclick="handleAction('water')">💧 <span id="btn-w-txt">Су құю</span></button>
+                <button class="btn-sun" onclick="handleAction('sun')">☀️ <span id="btn-s-txt">Күн көзі</span></button>
+            </div>
+            <button class="btn-ai-doctor" onclick="aiDoctor()">🤖 <span id="btn-ai-txt">ИИ ЕМДЕУ</span></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
